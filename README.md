@@ -102,65 +102,16 @@ iOS only answers `canOpenURL(_:)` for schemes that the **host app** declares und
 
 AntifraudSDK only probes the configured schemes that your app also declares (matching is case-insensitive). An app whose scheme you do not declare can never be detected. If your app declares none of the configured schemes, nothing is probed and the check result carries the error `NoCheckableSchemesFailure`.
 
-The schemes come in two lists, one for each check. Add only the lists for the checks enabled for your application. All entries go into a single `LSApplicationQueriesSchemes` array in your app's `Info.plist`. If your app has no such array yet, create it:
+The URL schemes for each check are available in the [Gatekeeper dashboard](https://gatekeeper.bespot.com/). Download the lists for the checks enabled for your application (**VPN apps** and/or **Competitor apps**) and add their entries to a single `LSApplicationQueriesSchemes` array in your app's `Info.plist` in Xcode. If your app has no such array yet, create it:
 
 ```xml
 <key>LSApplicationQueriesSchemes</key>
 <array>
-	<!-- Paste the entries of the lists below here -->
+	<!-- Paste the entries downloaded from the Gatekeeper dashboard here -->
 </array>
 ```
 
 If you already have an `LSApplicationQueriesSchemes` array, add the entries to it. Do not add a second `LSApplicationQueriesSchemes` key.
-
-##### VPN apps (20 entries)
-
-```xml
-	<string>nordvpn</string>
-	<string>protonvpn</string>
-	<string>surfshark</string>
-	<string>supervpn</string>
-	<string>xvpn</string>
-	<string>cyberghost</string>
-	<string>expressvpn</string>
-	<string>rusvpn</string>
-	<string>tbear</string>
-	<string>turbovpn</string>
-	<string>privateinternetaccess</string>
-	<string>piavpn</string>
-	<string>hotspotshield</string>
-	<string>com.windscribe</string>
-	<string>com.cloudflare.1dot1dot1dot1</string>
-	<string>adguardvpn</string>
-	<string>adguard-vpn</string>
-	<string>ipvanishvpn</string>
-	<string>psiphon</string>
-	<string>purevpn</string>
-```
-
-##### Competitor apps (17 entries)
-
-```xml
-	<string>stoiximan-log</string>
-	<string>novibetApp</string>
-	<string>poker-ipoker-sn</string>
-	<string>com.bet365.bet365Wrapper</string>
-	<string>com.bet365.bet365GamesApp</string>
-	<string>playapp</string>
-	<string>sbapp</string>
-	<string>bwingrcpt</string>
-	<string>bwingrcocos</string>
-	<string>grsuperbetsport</string>
-	<string>grsuperbetgames</string>
-	<string>com.Betsson.Greece.Casino</string>
-	<string>sbgr</string>
-	<string>sportingbetcocos</string>
-	<string>vbgr</string>
-	<string>vistabetcocos</string>
-	<string>fb1580118110050380</string>
-```
-
-The same lists ship in the `Info.plist` of each slice of `AntifraudSDK.xcframework`, so you can compare against them when upgrading the SDK.
 
 > [!IMPORTANT]
 >
@@ -169,7 +120,7 @@ The same lists ship in the `Info.plist` of each slice of `AntifraudSDK.xcframewo
 > - Apps linked on or after iOS 15: at most **50** entries.
 > - Apps linked on or after iOS 27: at most **25** entries.
 >
-> Both lists together have 37 entries. Count them together with any schemes your app already declares. When you build with the iOS 27 SDK, both lists together exceed the limit, so add only the list for the check enabled for your application and keep the total within the limit.
+> Count the downloaded entries together with any schemes your app already declares, and keep the total within the limit.
 
 ### Initialization
 
