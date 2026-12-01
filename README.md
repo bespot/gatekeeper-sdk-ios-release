@@ -95,14 +95,10 @@ Provide the following key along with a usage description string in your app's `I
 
 - [NSLocationWhenInUseUsageDescription](https://developer.apple.com/documentation/bundleresources/information_property_list/nslocationwheninuseusagedescription)
 
-#### URL schemes for installed-apps checks
-Starting with version 1.2.2, AntifraudSDK can detect installed **VPN apps** and **competitor apps**. It does this by calling [`canOpenURL(_:)`](https://developer.apple.com/documentation/uikit/uiapplication/canopenurl(_:)) for the URL schemes that come from the server configuration.
+#### VPN and competitor apps detection
+Starting with version 1.2.2, AntifraudSDK can detect installed **VPN apps** and **competitor apps**. For these checks, your app must declare the required entries under the `LSApplicationQueriesSchemes` key of its `Info.plist`.
 
-iOS only answers `canOpenURL(_:)` for schemes that the **host app** declares under the `LSApplicationQueriesSchemes` key of its own `Info.plist`. The list inside `AntifraudSDK.xcframework` is **not** read by iOS, so you have to copy the schemes into your app's `Info.plist` yourself.
-
-AntifraudSDK only probes the configured schemes that your app also declares (matching is case-insensitive). An app whose scheme you do not declare can never be detected. If your app declares none of the configured schemes, nothing is probed and the check result carries the error `NoCheckableSchemesFailure`.
-
-The URL schemes for each check are available in the [Gatekeeper dashboard](https://gatekeeper.bespot.com/). Download the lists for the checks enabled for your application (**VPN apps** and/or **Competitor apps**) and add their entries to a single `LSApplicationQueriesSchemes` array in your app's `Info.plist` in Xcode. If your app has no such array yet, create it:
+The entries for each check are available in the [Gatekeeper dashboard](https://gatekeeper.bespot.com/). Download the lists for the checks enabled for your application (**VPN apps** and/or **Competitor apps**) and add their entries to a single `LSApplicationQueriesSchemes` array in your app's `Info.plist` in Xcode. If your app has no such array yet, create it:
 
 ```xml
 <key>LSApplicationQueriesSchemes</key>
@@ -115,12 +111,7 @@ If you already have an `LSApplicationQueriesSchemes` array, add the entries to i
 
 > [!IMPORTANT]
 >
-> Apple limits the number of entries in `LSApplicationQueriesSchemes` (see [`canOpenURL(_:)`](https://developer.apple.com/documentation/uikit/uiapplication/canopenurl(_:))):
->
-> - Apps linked on or after iOS 15: at most **50** entries.
-> - Apps linked on or after iOS 27: at most **25** entries.
->
-> Count the downloaded entries together with any schemes your app already declares, and keep the total within the limit.
+> You can configure at most **25** entries in `LSApplicationQueriesSchemes`.
 
 ### Initialization
 
