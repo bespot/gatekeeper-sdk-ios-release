@@ -1,4 +1,4 @@
-# 1.2.2 (2026-11-25)
+# 1.2.2 (2026-12-02)
 
 ### Added
 - VPN apps detection: detects installed VPN apps through their URL schemes.
