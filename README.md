@@ -1,6 +1,6 @@
 # Bespot Gatekeeper iOS SDK
 
-[![VERSION](https://img.shields.io/badge/VERSION-1.2.1-green)](#)
+[![VERSION](https://img.shields.io/badge/VERSION-1.2.2-green)](#)
 [![Swift Version][swift-image]][swift-url]
 
 Bespot Gatekeeper is a highly customizable fraud prevention and geolocation verification platform for mobile and web applications. It verifies user locations, detects device integrity issues, and monitors network connections to help organizations—particularly in the iGaming, Media Streaming, and Financial Services industries—comply with regulations and protect digital transactions from fraud.
@@ -20,12 +20,12 @@ See our [documentation](https://gatekeeper.docs.bespot.com/overview/features/) f
 You can use [Swift Package Manager](https://github.com/swiftlang/swift-package-manager) to install *AntifraudSDK* following the [tutorial by Apple](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app).
 
 1. In Xcode, select `File` -> `Add Package Dependencies...`
-2. Enter [https://github.com/bespot/antifraud-sdk-ios-release.git](https://github.com/bespot/antifraud-sdk-ios-release.git)
+2. Enter [https://github.com/bespot/gatekeeper-sdk-ios-release.git](https://github.com/bespot/gatekeeper-sdk-ios-release.git)
 
 or you can add the following dependency to your `Package.swift`:
 
 ```
-.package(url: "https://github.com/bespot/antifraud-sdk-ios-release.git", exact: "1.2.1")
+.package(url: "https://github.com/bespot/gatekeeper-sdk-ios-release.git", exact: "1.2.2")
 ```
 
 ### Install with CocoaPods
@@ -42,7 +42,7 @@ target '[Your app]' do
   use_frameworks!
 
   # AntifraudSDK framework
-  pod 'AntifraudSDK', :git => 'https://github.com/bespot/antifraud-sdk-ios-release', :tag => '1.2.1'
+  pod 'AntifraudSDK', :git => 'https://github.com/bespot/gatekeeper-sdk-ios-release', :tag => '1.2.2'
 
   # Other CocoaPods libraries/frameworks you may use...
 
@@ -94,6 +94,24 @@ From [Apple developer documentation](https://developer.apple.com/documentation/c
 Provide the following key along with a usage description string in your app's `Info.plist` file:
 
 - [NSLocationWhenInUseUsageDescription](https://developer.apple.com/documentation/bundleresources/information_property_list/nslocationwheninuseusagedescription)
+
+#### VPN and competitor apps detection
+Starting with version 1.2.2, AntifraudSDK can detect installed **VPN apps** and **competitor apps**. For these checks, your app must declare the required entries under the `LSApplicationQueriesSchemes` key of its `Info.plist`.
+
+The entries for each check are available in the [Gatekeeper dashboard](https://gatekeeper.bespot.com/). Download the lists for the checks enabled for your application (**VPN apps** and/or **Competitor apps**) and add their entries to a single `LSApplicationQueriesSchemes` array in your app's `Info.plist` in Xcode. If your app has no such array yet, create it:
+
+```xml
+<key>LSApplicationQueriesSchemes</key>
+<array>
+	<!-- Paste the entries downloaded from the Gatekeeper dashboard here -->
+</array>
+```
+
+If you already have an `LSApplicationQueriesSchemes` array, add the entries to it. Do not add a second `LSApplicationQueriesSchemes` key.
+
+> [!IMPORTANT]
+>
+> You can configure at most **25** entries in `LSApplicationQueriesSchemes`.
 
 ### Initialization
 
@@ -240,7 +258,7 @@ For Xcode 15+, after creating the archive file and select Distribute App button,
 
 ## Support
 
-We use [Github](https://github.com/bespot/antifraud-sdk-ios-release/issues) issues to track bugs and enhancements.
+We use [Github](https://github.com/bespot/gatekeeper-sdk-ios-release/issues) issues to track bugs and enhancements.
 
 - If you find a bug please fill out an issue report. Provide as much information as possible.
 - If you think of a great idea please fill out an issue as a proposal for your idea.
